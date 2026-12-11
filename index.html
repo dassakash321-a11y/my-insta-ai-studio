@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#17152b">
+<link rel="manifest" href="manifest.webmanifest">
+<title>My Insta AI Video Studio</title>
+<style>
+:root{color-scheme:dark;--bg:#11101b;--panel:#1d1b2c;--muted:#aaa7bd;--accent:#b69cff;--line:#353248}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f7f5ff;font:15px system-ui,-apple-system,Segoe UI,sans-serif}
+header{padding:18px 16px 12px;background:#17152b;position:sticky;top:0;z-index:3;border-bottom:1px solid var(--line)}
+h1{font-size:21px;margin:0 0 4px}header p{margin:0;color:var(--muted);font-size:13px}
+main{max-width:760px;margin:auto;padding:14px;display:grid;gap:14px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px}
+h2{font-size:16px;margin:0 0 12px}.hint{font-size:12px;color:var(--muted);line-height:1.45}
+button,.filebtn{background:var(--accent);color:#171225;border:0;border-radius:11px;padding:11px 14px;font-weight:700;font-size:14px;display:inline-flex;align-items:center;justify-content:center;gap:7px;cursor:pointer}
+button.secondary,.filebtn.secondary{background:#302c43;color:#f5f1ff;border:1px solid #49435e}
+button:disabled{opacity:.45}
+input,select{width:100%;background:#11101b;color:white;border:1px solid #48435c;border-radius:10px;padding:10px;font:inherit;margin-top:6px}
+label{display:block;font-size:13px;color:#d8d4e8;margin:10px 0}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.row>*{flex:1}
+#preview{width:100%;aspect-ratio:9/16;max-height:520px;background:#08080d;border-radius:12px;display:block;object-fit:contain}
+#items{display:grid;gap:8px;margin-top:10px}.item{display:flex;align-items:center;gap:10px;background:#141321;padding:8px;border-radius:10px}
+.thumb{width:48px;height:64px;object-fit:cover;border-radius:6px;background:#333}.item .meta{flex:1;min-width:0}.item strong{font-size:13px;display:block;overflow-wrap:anywhere}.item small{color:var(--muted)}
+.item button{padding:7px 9px;font-size:12px}
+.progress{height:8px;background:#39354b;border-radius:8px;overflow:hidden;margin-top:10px}.progress>div{height:100%;width:0;background:var(--accent)}
+#status{font-size:13px;color:#d9d2f5;margin-top:8px;white-space:pre-wrap}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:4px 16px 28px}
+a{color:#d3c1ff}
+</style>
+</head>
+<body>
+<header><h1>✨ My Insta AI Video Studio</h1><p>Your personal reel editor · works in your browser</p></header>
+<main>
+<section class="panel">
+<h2>1. Add your photos and videos</h2>
+<label class="filebtn" for="media">＋ Choose photos / videos</label>
+<input id="media" type="file" accept="image/*,video/*" multiple hidden>
+<div class="hint">Choose several photos or video clips from your phone. Your files stay on your device; they are not uploaded.</div>
+<div id="items"></div>
+</section>
+<section class="panel">
+<h2>2. Preview your reel</h2>
+<canvas id="preview" width="720" height="1280"></canvas>
+<div class="row" style="margin-top:10px">
+<button id="prev" class="secondary">◀ Previous</button><button id="play">▶ Preview</button><button id="next" class="secondary">Next ▶</button>
+</div>
+<div class="hint" id="counter">No media added yet.</div>
+</section>
+<section class="panel">
+<h2>3. Customize</h2>
+<label>Text on your reel<input id="overlay" maxlength="90" placeholder="Example: Goa memories ❤️"></label>
+<label>Text position<select id="position"><option value="bottom">Bottom</option><option value="center">Center</option><option value="top">Top</option></select></label>
+<label>Seconds per photo (video clips keep their own length)<input id="duration" type="number" min="1" max="15" value="3"></label>
+<label>Background music (optional)<input id="music" type="file" accept="audio/*"></label>
+<div class="hint">Music is mixed into the exported recording when your browser supports audio capture. Use music you have permission to use.</div>
+</section>
+<section class="panel">
+<h2>4. Export your reel</h2>
+<button id="export" disabled>⬇ Create video</button>
+<div class="progress"><div id="bar"></div></div>
+<div id="status">Add media to begin. Export is recorded in WebM format; MP4 conversion may be needed for some apps.</div>
+<div class="row" style="margin-top:10px"><a id="download" hidden download="my-insta-reel.webm">Download your video</a></div>
+</section>
+<section class="panel">
+<h2>About this first version</h2>
+<p class="hint">This is the first working editor: arrange photos/videos, add a text overlay and optional music, preview, and export a vertical 9:16 reel. It does not yet provide realistic AI text-to-video generation. AI generation needs a compatible model and substantial compute, so this app will not pretend that a simple effect is AI video.</p>
+</section>
+</main>
+<footer>My Insta AI Video Studio · Private, local-first editor</footer>
+<script src="app.js"></script>
+</body></html>
